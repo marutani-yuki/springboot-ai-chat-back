@@ -2,6 +2,16 @@ spring:
   application:
     name: springboot_test
 
+  datasource:
+    url: jdbc:postgresql://localhost:5432/ai_chat_db
+    username: postgres
+    password: ${SPRING_DATASOURCE_PASSWORD}
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+
   ai:
     openai:
       api-key: ${GROQ_API_KEY}
