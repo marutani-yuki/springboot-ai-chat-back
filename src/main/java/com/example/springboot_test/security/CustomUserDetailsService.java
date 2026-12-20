@@ -1,12 +1,14 @@
-package com.example.springboot_test;
+package com.example.springboot_test.security;
 
 import java.util.List;
-
 import org.springframework.security.core.authority.SimpleGrantedAuthority;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.security.core.userdetails.UserDetailsService;
 import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.springframework.stereotype.Service;
+
+import com.example.springboot_test.entity.User;
+import com.example.springboot_test.repository.UserRepository;
 
 @Service
 public class CustomUserDetailsService implements UserDetailsService {
@@ -18,13 +20,18 @@ public class CustomUserDetailsService implements UserDetailsService {
     }
 
     @Override
-    public UserDetails loadUserByUsername(String username) throws UsernameNotFoundException {
-        User user = userRepository.findByUsername(username).orElseThrow(() -> new UsernameNotFoundException("User not found: " + username ));
-        return new org.springframework.security.core.userdetails.User(
+    public UserDetails loadUserByUsername(
+        String username
+    ) throws UsernameNotFoundException {
+        User user = userRepository
+            .findByUsername(username)
+            .orElseThrow(() ->
+                new UsernameNotFoundException("User not found: " + username)
+            );
+        return new AuthUserPrincipal(
+            user.getId(),
             user.getUsername(),
-            user.getPasswordHash(),
-            List.of(new SimpleGrantedAuthority("ROLE_USER"))
+            user.getPasswordHash()
         );
     }
-
 }

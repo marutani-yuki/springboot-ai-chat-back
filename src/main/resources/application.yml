@@ -17,9 +17,8 @@ spring:
       api-key: ${GROQ_API_KEY}
       base-url: https://api.groq.com/openai/v1
       chat:
-        options:
-          model: openai/gpt-oss-120b
-          temperature: 0.2
+        model: openai/gpt-oss-120b
+        temperature: 0.2
 
 app:
   cors:

@@ -1,4 +1,4 @@
-package com.example.springboot_test;
+package com.example.springboot_test.entity;
 
 
 import jakarta.persistence.Column;
@@ -27,7 +27,7 @@ public class User {
     @Column(name = "password_hash", nullable = false)
     private String passwordHash;
 
-    protected User(){}
+    public User(){}
 
     public User(String username, String passwordHash){
         this.username = username;

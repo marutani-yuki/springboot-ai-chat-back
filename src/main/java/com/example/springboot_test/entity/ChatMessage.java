@@ -1,4 +1,4 @@
-package com.example.springboot_test;
+package com.example.springboot_test.entity;
 
 import jakarta.persistence.Entity;
 import jakarta.persistence.FetchType;

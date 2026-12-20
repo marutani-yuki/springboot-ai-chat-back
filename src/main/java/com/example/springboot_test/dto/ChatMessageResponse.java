@@ -1,6 +1,9 @@
-package com.example.springboot_test;
+package com.example.springboot_test.dto;
 
 import java.time.Instant;
+
+import com.example.springboot_test.entity.ChatMessage;
+import com.example.springboot_test.entity.User;
 
 public record ChatMessageResponse(
 Long id,
