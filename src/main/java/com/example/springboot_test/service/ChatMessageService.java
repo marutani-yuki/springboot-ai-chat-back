@@ -3,7 +3,6 @@ package com.example.springboot_test.service;
 import java.util.List;
 
 import org.springframework.ai.chat.client.ChatClient;
-import org.springframework.ai.chat.model.ChatResponse;
 import org.springframework.http.HttpStatus;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContextHolder;
@@ -11,13 +10,14 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.server.ResponseStatusException;
 
-import com.example.springboot_test.repository.ChatMessageRepository;
 import com.example.springboot_test.dto.ChatMessageResponse;
-import com.example.springboot_test.security.AuthUserPrincipal;
 import com.example.springboot_test.dto.ChatMessageSendRequest;
-import com.example.springboot_test.repository.UserRepository;
+import com.example.springboot_test.dto.GuestMessageResponse;
 import com.example.springboot_test.entity.ChatMessage;
 import com.example.springboot_test.entity.User;
+import com.example.springboot_test.repository.ChatMessageRepository;
+import com.example.springboot_test.repository.UserRepository;
+import com.example.springboot_test.security.AuthUserPrincipal;
 
 @Service
 @Transactional
@@ -78,6 +78,12 @@ public class ChatMessageService {
             throw new ResponseStatusException(HttpStatus.UNAUTHORIZED, "未認証です");
         }
         chatMessageRepository.deleteAllByIdInBatch(List.of(principal.id()));
+    }
+
+
+    public GuestMessageResponse replyGuestMessage(ChatMessageSendRequest request) {
+        String aiReply = chatClient.prompt().user(request.content()).call().content();
+        return new GuestMessageResponse("assistant", aiReply);
     }
 
 
