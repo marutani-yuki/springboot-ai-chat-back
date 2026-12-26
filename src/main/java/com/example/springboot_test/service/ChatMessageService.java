@@ -28,6 +28,7 @@ public class ChatMessageService {
     private final UserRepository userRepository;
 
 
+
     public ChatMessageService(ChatMessageRepository chatMessageRepository, ChatClient.Builder builder, UserRepository userRepository) {
         this.chatMessageRepository = chatMessageRepository;
         this.userRepository = userRepository;
@@ -44,7 +45,6 @@ public class ChatMessageService {
         }
         
         User user = userRepository.findById(principal.id()).orElseThrow();
-        Long userId = user.getId();
 
                //エンティティーに変換してDBに保存
         ChatMessage userMessage = ChatMessage.of(user, "user",request.content());
@@ -67,7 +67,8 @@ public class ChatMessageService {
         if (auth == null || !(auth.getPrincipal() instanceof AuthUserPrincipal principal)){
             throw new ResponseStatusException(HttpStatus.UNAUTHORIZED, "未認証です");
         }
-        return chatMessageRepository.findAllById(List.of(principal.id())).stream().map(ChatMessageResponse::from).toList();
+        User currentUser = userRepository.findById(principal.id()).orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND,"ユーザーが見つかりません"));
+        return chatMessageRepository.findAllByUserOrderByCreatedAtAscIdAsc(currentUser).stream().map(ChatMessageResponse::from).toList();
          
     }
 
